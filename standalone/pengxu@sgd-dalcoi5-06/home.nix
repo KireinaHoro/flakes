@@ -5,12 +5,27 @@ let
   homeDirectory = "/local/home/${username}";
   workDir = "${homeDirectory}/work-local";
   xdgConfigHome = "${homeDirectory}/.config_ubuntu_22.04";
+
   # Kerberos (D.ETHZ.CH) for enzian-gateway and the build hosts: k5start keeps a
   # ticket in one shared cache from the keytab (created by hand with ktutil, mode
   # 600; recreate it after a password change), so shells, agents and detached
   # board-run units all authenticate unattended.
   keytab = "${homeDirectory}/.config/krb5/pengxu.keytab";
   krb5Cache = "FILE:\${XDG_RUNTIME_DIR}/krb5cc";
+
+  # we need ssh with kerberos and sssd to lookup our user account
+  sshWithKrbAndSss = pkgs.symlinkJoin {
+    name = "openssh-gssapi-sss";
+    paths = [ pkgs.openssh_gssapi ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      mkdir -p $out/lib/nss
+      ln -s ${pkgs.sssd}/lib/libnss_sss.so.2 $out/lib/nss/
+      for p in ssh scp sftp ssh-keygen ssh-add; do
+        wrapProgram $out/bin/$p --prefix LD_LIBRARY_PATH : $out/lib/nss
+      done
+    '';
+  };
 in
 
 {
@@ -19,6 +34,7 @@ in
   nixpkgs.config.allowUnfree = true;
   programs = {
     vscode.enable = true;
+    ssh.package = sshWithKrbAndSss;
     neovim = {
       enable = true;
       withPython3 = false;
