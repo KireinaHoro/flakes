@@ -13,6 +13,24 @@ self: { config, pkgs, lib, ... }:
   services.openssh = {
     enable = true;
     extraConfig = ''StreamLocalBindUnlink yes'';
+
+    settings = {
+      KexAlgorithms = [
+        "mlkem768x25519-sha256"
+      ];
+
+      HostKeyAlgorithms = [
+        "ssh-mldsa44-ed25519"
+        "rsa-sha2-512"
+        "rsa-sha2-256"
+      ];
+
+      PubkeyAcceptedAlgorithms = [
+        "ssh-mldsa44-ed25519"
+        "rsa-sha2-512"
+        "rsa-sha2-256"
+      ];
+    };
   };
 
   system.configurationRevision = if self ? rev then self.rev else "dirty";
@@ -46,7 +64,10 @@ self: { config, pkgs, lib, ... }:
 
   security.acme = {
     acceptTerms = true;
-    defaults.email = "i+acme@jsteward.moe";
+    defaults = {
+      email = "i+acme@jsteward.moe";
+      keyType = "rsa4096";
+    };
   };
 
   programs.mosh.enable = true;
