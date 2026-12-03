@@ -15,17 +15,16 @@ self: { config, pkgs, lib, ... }:
     extraConfig = ''StreamLocalBindUnlink yes'';
 
     settings = {
-      KexAlgorithms = [
-        "mlkem768x25519-sha256"
-      ];
+      KexAlgorithms = [ "mlkem768x25519-sha256" ];
 
-      HostKeyAlgorithms = [
+      HostKeyAlgorithms = lib.concatStringsSep "," [
         "ssh-mldsa44-ed25519"
         "rsa-sha2-512"
         "rsa-sha2-256"
       ];
 
-      PubkeyAcceptedAlgorithms = [
+      PubkeyAcceptedAlgorithms = lib.concatStringsSep "," [
+        "ssh-ed25519"  # this one will probably have to go
         "ssh-mldsa44-ed25519"
         "rsa-sha2-512"
         "rsa-sha2-256"
