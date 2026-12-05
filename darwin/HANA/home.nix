@@ -7,6 +7,11 @@
   ];
 
   home = {
+    file."./.zprofile" = {
+      force = true;
+      target = ".zprofile";
+    };
+
     packages = with pkgs; [
       coreutils clang
       git git-lfs git-filter-repo
