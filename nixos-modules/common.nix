@@ -40,6 +40,7 @@ self: { config, pkgs, lib, ... }:
       keep-outputs = true;
       keep-derivations = true;
     };
+    optimise.automatic = true;
     gc = {
       automatic = true;
       dates = "03:15";
