@@ -21,6 +21,15 @@ let
     "129.132.98.12" "129.132.250.2"
   ];
 
+  shigeruDivi = pkgs.gravityHostByName "shigeru" pkgs.gravityHostToDiviPrefix;
+  chatgptDomains = [
+    "chatgpt.com" "openai.com" "oaistatic.com" "oaiusercontent.com"
+    "oaistatsig.com" "openaimerge.com"
+    "challenges.cloudflare.com" "cdn.workos.com" "forwarder.workos.com"
+    "frontend-apps-multi-region.workos.com" "images.workoscdn.com" "workos.imgix.net"
+    "setup.workos.com"
+  ];
+
   gravityMark = 333;
   gravityTable = 3500;
 in
@@ -157,7 +166,43 @@ in
     };
   };
 
+  # Keep filtering local to the selected names. Unbound needs the upstream A
+  # records for DNS64, but clients must not race them or use HTTPS address hints.
+  systemd.services.chatgpt-dns-filter = {
+    wantedBy = [ "multi-user.target" ];
+    after = [ "unbound.service" ];
+    wants = [ "unbound.service" ];
+    serviceConfig = {
+      DynamicUser = true;
+      Restart = "on-failure";
+      ExecStart = concatStringsSep " " [
+        "${pkgs.dnsmasq}/bin/dnsmasq --keep-in-foreground --conf-file=/dev/null"
+        "--listen-address=127.0.0.1 --bind-interfaces --port=5301"
+        "--no-hosts --no-resolv --server=127.0.0.1#5302"
+        "--cache-size=0 --filter-rr=A,HTTPS,SVCB"
+      ];
+    };
+  };
+
   services = {
+    unbound = {
+      enable = true;
+      resolveLocalQueries = false;
+      settings = {
+        server = {
+          interface = [ "127.0.0.1" ];
+          port = 5302;
+          module-config = "\"dns64 validator iterator\"";
+          dns64-prefix = "${shigeruDivi.prefix}/${toString shigeruDivi.len}";
+          dns64-synthall = true;
+        };
+        forward-zone = [ {
+          name = ".";
+          forward-addr = config.services.chinaDNS.servers;
+        } ];
+      };
+    };
+
     vnstat = { enable = true; };
 
     gravity = rec {
@@ -221,7 +266,7 @@ in
         "/ethz.ch/129.132.250.2"
         "/gravity/sin0.nichi.link"
         "/gravity/sea0.nichi.link"
-      ];
+      ] ++ map (domain: "/${domain}/127.0.0.1#5301") chatgptDomains;
     };
 
     squid = {
