@@ -280,15 +280,10 @@ in
       viciUri = "unix://${cfg.ranet.viciSocket}";
       swanctl = a: "${strongswan}/sbin/swanctl ${a} --uri ${viciUri}";
     in {
-      # mirror of the upstream strongswan.service
       serviceConfig = {
         Type = "notify";
         ExecStart = "${strongswan}/sbin/charon-systemd";
-        ExecStartPost = swanctl "--load-all --noprompt";
-        ExecReload = [
-          (swanctl "--reload")
-          (swanctl "--load-all --noprompt")
-        ];
+        ExecReload = swanctl "--reload";
         Restart = "on-abnormal";
         CPUAccounting = true;
         MemoryAccounting = true;
