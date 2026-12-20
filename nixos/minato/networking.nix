@@ -24,6 +24,8 @@ let
   shigeruDivi = pkgs.gravityHostByName "shigeru" pkgs.gravityHostToDiviPrefix;
   chatgptDomains = [
     "chatgpt.com" "openai.com" "oaistatic.com" "oaiusercontent.com"
+    # iOS queries the CNAME target separately for A and HTTPS address hints.
+    "ios.chat.openai.com.cdn.cloudflare.net"
     "oaistatsig.com" "openaimerge.com"
     "challenges.cloudflare.com" "cdn.workos.com" "forwarder.workos.com"
     "frontend-apps-multi-region.workos.com" "images.workoscdn.com" "workos.imgix.net"
@@ -257,7 +259,11 @@ in
       chinaServer = "192.168.0.1";
     };
     localResolver = {
-      listenAddrs = [ "${remoteAccess4Prefix}.1" "${local4Prefix}.254" ];
+      listenAddrs = [
+        "${remoteAccess4Prefix}.1"
+        "${local4Prefix}.254"
+        "${localPrefix}::1"
+      ];
       logQueries = true;
       configDirs = [ "${pkgs.hosts-blocklists}/dnsmasq" ];
       servers = [
