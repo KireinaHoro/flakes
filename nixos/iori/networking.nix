@@ -125,17 +125,6 @@ in
     };
   };
 
-  # same as fping setuid as in smokeping
-  security.wrappers."fping-gravity" = {
-    setuid = true;
-    owner = "root";
-    group = "root";
-    source = pkgs.writeScript "fping-gravity" ''
-      #!${pkgs.bash}/bin/bash -p
-      ${pkgs.iproute2}/bin/ip netns exec gravity ${pkgs.fping}/bin/fping "$@"
-    '';
-  };
-
   services = {
     vnstat = { enable = true; };
     openssh.settings.PasswordAuthentication = false;
@@ -238,9 +227,6 @@ in
         protocol = 4
         ++ FP6
         protocol = 6
-        ++ GP6
-        protocol = 6
-        binary = ${config.security.wrapperDir}/fping-gravity
       '';
       targetConfig = with pkgs; let
         gravityHostToTarget = h@{name, remarks ? "(no remarks)", ...}: let
@@ -249,7 +235,7 @@ in
           host = "${elemAt parts 0}1";
         in ''
           ++ ${name}
-          probe = GP6
+          probe = FP6
           menu = ${name}
           title = ${name} @ ${remarks}
           remark = Gravity host ${name} (${gravityHostToPrefix h})
