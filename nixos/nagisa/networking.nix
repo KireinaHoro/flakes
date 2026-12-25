@@ -10,7 +10,6 @@ let
   # paravirtualized, ...); pin it so ranet's localIf stays stable
   ifName = "wan0";
   publicDNS = [ "2001:4860:4860::8888" "8.8.8.8" ];
-  chinaServer = "114.114.114.114";
   gravityTable = 3500;
   gravityMark = 333;
 in

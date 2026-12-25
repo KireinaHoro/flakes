@@ -16,7 +16,7 @@ in
     };
     chinaServer = mkOption {
       type = types.str;
-      default = "114.114.114.114";
+      default = pkgs.chinaDnsServer;
     };
     accelAppleGoogle = mkOption {
       type = types.bool;

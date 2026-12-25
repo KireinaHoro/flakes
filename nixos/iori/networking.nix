@@ -12,7 +12,7 @@ let
   publicDNS = [ "2001:4860:4860::8888" "8.8.8.8" ];
   hostsToGravity = [
     # Chinese DNS server
-    "114.114.114.114"
+    pkgs.chinaDnsServer
     # ETH DNS servers -- we shouldn't keep pinging these...
     "129.132.98.12" "129.132.250.2"
     # ETH workstation (sgd-dalcoi5-06.ethz.ch)
@@ -20,6 +20,10 @@ let
   ];
   gravityTable = 3500;
   gravityMark = 333;
+
+  # Stable MAC used on the VLAN 200 SSID. Set to null to disable the policy.
+  laptopMac = "14:18:c3:45:2a:ea";
+  laptopAddress = "${localPrefixV4}.252";
 in
 
 {
@@ -38,8 +42,24 @@ in
   networking.nftables = {
     ruleset = ''
       table inet local-wan {
+        ${optionalString (laptopMac != null) ''
+          chain laptop-dns {
+            type nat hook prerouting priority dstnat;
+            iifname "local-devs" ether saddr ${laptopMac} ip daddr ${localGatewayV4} meta l4proto { tcp, udp } th dport 53 dnat ip to ${pkgs.chinaDnsServer}
+          }
+          chain laptop-route {
+            type filter hook prerouting priority mangle;
+            iifname "local-devs" ether saddr ${laptopMac} meta nfproto ipv4 meta mark set ${toString gravityMark}
+          }
+        ''}
         chain filter {
           type filter hook forward priority 100;
+          ${optionalString (laptopMac != null) ''
+            # Let dual-stack clients fall back to IPv4 without a timeout.
+            iifname "local-devs" ether saddr ${laptopMac} meta nfproto ipv6 reject with icmpv6 type no-route
+            # Prevent direct WAN fallback if IVI is unavailable.
+            iifname "local-devs" ether saddr ${laptopMac} oifname != "ivi" drop
+          ''}
           oifname "${ifName}" ip saddr != { 10.160.0.0/12, 10.208.0.0/12 } log prefix "Unknown source to WAN: " drop
           oifname "${ifName}" ip6 saddr != ${localPrefixV6}::/64 log prefix "Unknown source to WAN: " drop
           meta nfproto ipv4 tcp flags syn / syn,rst tcp option maxseg size set 1360;
@@ -77,7 +97,11 @@ in
           DNS = [ "${localGatewayV4}" ];
           # excludes IVI address (.1), ER-X (.253), Gateway (.254), Broadcast (.255)
           PoolOffset = 1;
-          PoolSize = 252;
+          PoolSize = if laptopMac == null then 252 else 251;
+        };
+        dhcpServerStaticLeases = optional (laptopMac != null) {
+          MACAddress = laptopMac;
+          Address = laptopAddress;
         };
         ipv6SendRAConfig = {
           OtherInformation = true;
@@ -160,7 +184,7 @@ in
     chinaDNS = {
       enable = true;
       servers = publicDNS;
-      chinaServer = head hostsToGravity;
+      chinaServer = pkgs.chinaDnsServer;
       accelAppleGoogle = false;
     };
     localResolver = {
@@ -242,7 +266,7 @@ in
           { name = "FritzBox"; host = "192.168.178.1"; }
         ] ++ externalHostsV6;
         externalHostsThroughGravity = [
-          { name = "114DNS"; host = "114.114.114.114"; }
+          { name = "114DNS"; host = pkgs.chinaDnsServer; }
           { name = "STF-Workstation"; host = "sgd-dalcoi5-06.ethz.ch"; }
         ];
         externalHostToTarget = probe: {name, host}: ''

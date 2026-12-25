@@ -23,6 +23,7 @@ rec {
   gravityHostByName = name: f: f (head (filter (v: v.name == name) gravityHosts));
   gravityHostsExclude = names: f: map f (filter (v: !(elem v.name names)) gravityHosts);
 
+  chinaDnsServer = "114.114.114.114";
   gravityHomePrefix = "2a0c:b641:69c";
 
   gravityHostToPrefix = {id, len, ...}: "${gravityHomePrefix}:${id}0::/${toString len}";

@@ -9,7 +9,7 @@ let
   remoteAccessPrefix = my ({id, ...}: "${pkgs.gravityHomePrefix}:${id}f");
   ifName = "enp6s18";
   publicDNS = [ "2001:4860:4860::8888" "8.8.8.8" ];
-  chinaServer = "114.114.114.114";
+  chinaServer = pkgs.chinaDnsServer;
 
   gravityPrefix = my pkgs.gravityHostToPrefix;
   gravityTable = 3500;

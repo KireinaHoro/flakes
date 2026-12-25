@@ -1,4 +1,4 @@
-{ source, pkgs, lib, server ? "114.114.114.114", accelAppleGoogle ? true }:
+{ source, pkgs, lib, server ? ((import ../../functions.nix pkgs pkgs).chinaDnsServer), accelAppleGoogle ? true }:
 
 pkgs.stdenvNoCC.mkDerivation rec {
   inherit (source) pname version src;
