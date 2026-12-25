@@ -9,8 +9,6 @@ let
   localGatewayV4 = "${localPrefixV4}.254";
   localGatewayV6 = "${localPrefixV6}::1";
   ifName = "enP4p65s0";
-  wifiIfName = "wlP2p33s0";
-  useWifiForWAN = false;
   publicDNS = [ "2001:4860:4860::8888" "8.8.8.8" ];
   hostsToGravity = [
     # Chinese DNS server
@@ -37,13 +35,6 @@ in
     firewall.enable = false;
   };
 
-  networking.wireless = {
-    enable = useWifiForWAN;
-    interfaces = [ wifiIfName ];
-    secretsFile = config.sops.secrets.wireless-secrets.path;
-    networks."FRITZ!Box 4040 ON".pskRaw = "ext:psk_home";
-  };
-
   networking.nftables = {
     ruleset = ''
       table inet local-wan {
@@ -63,21 +54,16 @@ in
   systemd.network = {
     networks = pkgs.injectNetworkNames {
       ${ifName} = {
-        DHCP = if useWifiForWAN then "no" else "yes";
+        DHCP = "yes";
         vlan = [ "${ifName}.200" ];
         networkConfig = {
-          IPv6AcceptRA = ! useWifiForWAN;
+          IPv6AcceptRA = true;
           LinkLocalAddressing = "ipv6";
         };
       };
       "${ifName}.200" = {
         linkConfig.RequiredForOnline = false;
         networkConfig.Bridge = "local-devs";
-      };
-      ${wifiIfName} = {
-        enable = useWifiForWAN;
-        DHCP = "yes";
-        networkConfig.IgnoreCarrierLoss = "3s";
       };
       local-devs = {
         address = [ "${localGatewayV4}/24" "${localGatewayV6}/64" ];
