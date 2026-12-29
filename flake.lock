@@ -191,11 +191,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793197006,
-        "narHash": "sha256-g/eEMFTpV0B5yYIRRCv2jLPWwcFZKvPGu9HY6WibCPc=",
+        "lastModified": 1798571859,
+        "narHash": "sha256-Riin5KJHRS3wCIXGDM6+KT1v/SLTuMfZ/EJ6SQZ67nM=",
         "owner": "KireinaHoro",
         "repo": "mcp-nutrition-db",
-        "rev": "b46aa1f6113c498a71907bf44a4d0a8c228e81d1",
+        "rev": "3fa0c18213661f5e4ef45aa8a2fc84d0dd9d00ee",
         "type": "github"
       },
       "original": {
