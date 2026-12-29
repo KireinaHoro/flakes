@@ -13,11 +13,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796910146,
-        "narHash": "sha256-QQoCXpojD1OgjkYOV19mOSkHFVDQXPV7B6nf1qnRO8A=",
+        "lastModified": 1798577213,
+        "narHash": "sha256-vbBd3RWH7tGvrm/SXolgu4XEyvCRLYpmCvewSv0sFvY=",
         "owner": "KireinaHoro",
         "repo": "jsteward.moe",
-        "rev": "b8823fa765e539611b0e73b3387447e20d260186",
+        "rev": "8d66d429adfdfbc8d66f227984bbd992e2c2e539",
         "type": "github"
       },
       "original": {
