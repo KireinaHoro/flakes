@@ -10,14 +10,15 @@
         ],
         "resume": [
           "resume"
-        ]
+        ],
+        "tripmap": "tripmap"
       },
       "locked": {
-        "lastModified": 1798577213,
-        "narHash": "sha256-vbBd3RWH7tGvrm/SXolgu4XEyvCRLYpmCvewSv0sFvY=",
+        "lastModified": 1798618866,
+        "narHash": "sha256-Asswl1vOmG6HkGETx9m1AVNI+bFF6RjtoIBkYrVF26g=",
         "owner": "KireinaHoro",
         "repo": "jsteward.moe",
-        "rev": "8d66d429adfdfbc8d66f227984bbd992e2c2e539",
+        "rev": "26d81afdbdd24cc6e9cfd8440e4d8a27e774e9d0",
         "type": "github"
       },
       "original": {
@@ -466,6 +467,27 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "tripmap": {
+      "inputs": {
+        "nixpkgs": [
+          "blog",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798618798,
+        "narHash": "sha256-fJB/9BI+wyeQUe2XhZb6f9v280iwSO1YBswJ6hPhEqk=",
+        "owner": "KireinaHoro",
+        "repo": "tripmap",
+        "rev": "c8cdbf98959da70941e57655a01ad728120550db",
+        "type": "github"
+      },
+      "original": {
+        "owner": "KireinaHoro",
+        "repo": "tripmap",
         "type": "github"
       }
     },
