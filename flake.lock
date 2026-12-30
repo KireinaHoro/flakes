@@ -14,11 +14,11 @@
         "tripmap": "tripmap"
       },
       "locked": {
-        "lastModified": 1798620464,
-        "narHash": "sha256-K+BNUe93b9RJpSaHKffnYHw1f4BSbaIFUfeNnYdu4YU=",
+        "lastModified": 1798667455,
+        "narHash": "sha256-Nik/zYjuVziNxSAuO/3vNAy7W1y4OUpt1lUJpQ9uhm0=",
         "owner": "KireinaHoro",
         "repo": "jsteward.moe",
-        "rev": "457c1b033169e0a0c872d4281e5846b38c0d6d6a",
+        "rev": "d1863cc0523e65ab3dd36001df4ebcb9aceae36e",
         "type": "github"
       },
       "original": {
@@ -478,11 +478,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798620395,
-        "narHash": "sha256-32HFitdk5Mfnpzd5dw5PpPGSs3jDR0J6qWWawFYrCOs=",
+        "lastModified": 1798667099,
+        "narHash": "sha256-c9/fqqmx8il8nN07bQXY1jUOh8OyCY0cBEiVcSOkqgc=",
         "owner": "KireinaHoro",
         "repo": "tripmap",
-        "rev": "7ebf9c79be86ccc7fc69bf2edf53a58f248f5e84",
+        "rev": "a42f0aa20603fcbd1efb73564cd0f66e722c92c4",
         "type": "github"
       },
       "original": {
