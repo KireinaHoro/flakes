@@ -1,7 +1,29 @@
 {
   "nodes": {
+    "basemap": {
+      "inputs": {
+        "nixpkgs": [
+          "blog",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798753175,
+        "narHash": "sha256-kliiJrhfFtH/sWD3beGnJrlEEO4NqvVPJwVyM4qGk2g=",
+        "owner": "KireinaHoro",
+        "repo": "jpn-oev-basemap",
+        "rev": "be0c00ec082acb7b2ca65f06f3f6b16321c29d7d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "KireinaHoro",
+        "repo": "jpn-oev-basemap",
+        "type": "github"
+      }
+    },
     "blog": {
       "inputs": {
+        "basemap": "basemap",
         "flake-utils": [
           "flake-utils"
         ],
@@ -14,11 +36,11 @@
         "tripmap": "tripmap"
       },
       "locked": {
-        "lastModified": 1798667455,
-        "narHash": "sha256-Nik/zYjuVziNxSAuO/3vNAy7W1y4OUpt1lUJpQ9uhm0=",
+        "lastModified": 1798762929,
+        "narHash": "sha256-7kB126mAxyL5yNYT5DiNZNTApWkNGNGcBlYQWP2GSmU=",
         "owner": "KireinaHoro",
         "repo": "jsteward.moe",
-        "rev": "d1863cc0523e65ab3dd36001df4ebcb9aceae36e",
+        "rev": "6fd00eb139c2e65ff61532dab94973bde7090e71",
         "type": "github"
       },
       "original": {
@@ -478,11 +500,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798667099,
-        "narHash": "sha256-c9/fqqmx8il8nN07bQXY1jUOh8OyCY0cBEiVcSOkqgc=",
+        "lastModified": 1798752907,
+        "narHash": "sha256-ng8V1h1+AAuLpO2gYAMNT9ZCkQbjpeaUBJ0oDA0Zn00=",
         "owner": "KireinaHoro",
         "repo": "tripmap",
-        "rev": "a42f0aa20603fcbd1efb73564cd0f66e722c92c4",
+        "rev": "c2d871623be2c077443bab5441762ba258c524d0",
         "type": "github"
       },
       "original": {
