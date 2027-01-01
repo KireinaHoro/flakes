@@ -36,11 +36,11 @@
         "tripmap": "tripmap"
       },
       "locked": {
-        "lastModified": 1798762929,
-        "narHash": "sha256-7kB126mAxyL5yNYT5DiNZNTApWkNGNGcBlYQWP2GSmU=",
+        "lastModified": 1798794230,
+        "narHash": "sha256-Pz2btffjh6RBSOSftv0/Hnlkq0rbXMOdLITMKQca2bM=",
         "owner": "KireinaHoro",
         "repo": "jsteward.moe",
-        "rev": "6fd00eb139c2e65ff61532dab94973bde7090e71",
+        "rev": "dd8b43fe69be301efc9a9c48102f2cfc3f4648ff",
         "type": "github"
       },
       "original": {
